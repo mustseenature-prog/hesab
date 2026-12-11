@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حسابدار من</title>
+<meta name="claude:search" content="اپ فارسی حسابداری شخصی برای موبایل. ثبت درآمد و هزینه، دسته‌بندی، بودجه ماهانه، نمودار هزینه‌ها و مقایسه شش ماه اخیر با تاریخ شمسی. شبیه اپ‌های مدیریت مالی و دفتر خرج روزانه. چند حساب، کارت‌های آبی قابل کشیدن شبیه اپ بانکی، تراکنش تکراری ماهانه و پشتیبان‌گیری. طراحی تیره و روشن خودکار."</meta>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e3b43">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eff2f8;--card:#fff;--tx:#14202e;--mu:#6b7a8c;--pr:#0a72d9;--bd:#e3e8f1;--in:#15803d;--ex:#d6334a;--gold:#f39019;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1624;--card:#142235;--tx:#e8eef6;--mu:#8fa1b8;--pr:#4aa3ff;--bd:#1f3a42;--in:#4ade80;--ex:#fb7185}}
+:root[data-theme="dark"]{--bg:#0c1624;--card:#142235;--tx:#e8eef6;--mu:#8fa1b8;--pr:#4aa3ff;--bd:#1f3a42;--in:#4ade80;--ex:#fb7185}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 Vazirmatn,Tahoma,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 110px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top b{font-size:19px;font-weight:800;flex:1}
+.mn{display:flex;align-items:center;background:var(--card);border-radius:22px;border:1px solid var(--bd);padding:2px 4px;font-size:13px;font-weight:600}
+.mn button{width:30px;height:30px;font-size:20px;color:var(--mu)}.mn span{min-width:84px;text-align:center}
+.hero{background:#0e3b43;color:#fff;border-radius:28px;padding:22px 20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-40px;top:-50px;width:170px;height:170px;border-radius:50%;border:26px solid #f2b13433}
+.hero small{color:#ffffffb3}.hero h1{margin:0 0 16px;font-size:30px;font-weight:800;letter-spacing:-.5px}.hero h1 u{text-decoration:none;font-size:13px;font-weight:400;opacity:.7;margin-right:6px}
+.pl{display:flex;gap:10px;position:relative;z-index:1}.pl div{flex:1;background:#ffffff1c;border-radius:18px;padding:10px 12px}.pl b{display:block;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 10px #1a2b4a0f}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.card h3 button{font-size:12px;color:var(--pr);font-weight:600}
+small{color:var(--mu);font-size:12px}
+.bar{height:12px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--pr)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.row>i{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-size:21px;flex:none}
+.row>div{flex:1;min-width:0}.row b,.row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row>span{font-weight:700;font-size:14px;white-space:nowrap}
+.ex{color:var(--ex)}.in{color:var(--in)}
+.empty{text-align:center;padding:26px 8px;color:var(--mu)}.empty i{display:block;font-style:normal;font-size:38px}
+input{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:12px 14px;margin-top:10px}
+.chips{display:flex;gap:8px;margin:10px 0 0}.chips button{padding:6px 16px;border-radius:20px;background:var(--card);border:1px solid var(--bd);font-size:13px}.chips .on{background:var(--pr);color:#fff;border-color:var(--pr)}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--card);box-shadow:0 -4px 18px #1a2b4a14;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
+.nv{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu)}.nv span{font-size:20px;line-height:1.3}.nv.on{color:var(--pr);font-weight:800}
+.fab{width:68px;height:68px;border-radius:50%;background:var(--gold);color:#fff;font-size:36px;font-weight:600;margin:-40px auto 0;border:7px solid var(--bg);box-shadow:0 6px 16px #f3901966;display:block;line-height:1}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}#ov.on{display:flex}
+#sh{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+#sh h3{margin:0 0 12px}
+.seg{display:flex;background:var(--bg);border-radius:15px;padding:4px}.seg button{flex:1;padding:8px;border-radius:12px;font-weight:600}.seg .on{background:var(--card);box-shadow:0 1px 4px #0003}.seg .on.ex{color:var(--ex)}.seg .on.in{color:var(--in)}
+.big{font-size:26px;text-align:center;font-weight:800}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.cat{background:var(--bg);border-radius:15px;padding:8px 2px;font-size:11px;border:2px solid transparent}.cat i{display:block;font-style:normal;font-size:21px}.cat.on{border-color:var(--pr)}
+.pri,.dng{display:block;width:100%;margin-top:14px;padding:13px;border-radius:15px;font-weight:800;color:#fff;background:var(--pr)}.dng{background:none;color:var(--ex);margin-top:4px}
+:root:not([data-theme="light"]) .pri{color:#062a27}
+.ab{text-align:center;padding:10px 0}.ab svg{filter:drop-shadow(0 10px 18px #0e3b4366)}.ab h2{margin:12px 0 0}
+.who{margin-top:16px;padding:16px;border-radius:20px;background:var(--bg)}.who b{font-size:17px;display:block}
+.call{display:inline-block;margin-top:12px;padding:10px 22px;border-radius:30px;background:var(--gold);color:#10242b;font-weight:800;text-decoration:none;direction:ltr}
+#ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#10242b;color:#fff;padding:9px 18px;border-radius:24px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}#ts.on{opacity:1}
+svg text{font-family:inherit}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hd b{font-size:18px;font-weight:800}.hd button{width:40px;height:40px;font-size:20px;border-radius:50%}
+.cs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:4px 14px 6px;scrollbar-width:none}.cs::-webkit-scrollbar{display:none}
+.ac{flex:0 0 86%;scroll-snap-align:center;background:linear-gradient(160deg,#1480e8,#0a62c4);color:#fff;border-radius:26px;padding:18px;min-height:178px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 22px #0a62c444;position:relative;overflow:hidden}
+.ac:before{content:"";position:absolute;left:-30px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:#ffffff14}
+.ac small{color:#ffffffc4}.ac .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;position:relative}.ac .t span{margin-inline-start:auto;background:#ffffff2e;border-radius:20px;padding:2px 12px;font-size:13px}
+.ac h2{margin:4px 0 0;font-size:28px;font-weight:800;position:relative}
+.ac .f{display:flex;align-items:center;gap:12px;margin-top:auto;position:relative}.ac .f button{border:1.5px solid #fff;border-radius:30px;padding:5px 18px;font-size:14px;color:#fff}.ac .f .e{border:0;padding:5px 0}
+.dots{display:flex;justify-content:center;gap:8px;margin:8px 0 2px}.dots i{width:9px;height:9px;border-radius:50%;background:#0a72d933}.dots i.on{background:var(--pr)}
+.tl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tl::-webkit-scrollbar{display:none}
+.ti{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;line-height:1.4}
+.ti i{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;font-style:normal;font-size:28px}.ti s{text-decoration:none;filter:grayscale(1) brightness(0) invert(1)}
+.bn{margin-top:14px;border-radius:22px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,#33415c,#5c6b86)}.bn b{display:block;font-size:16px}.bn small{color:#ffffffc4}.bn .bar{background:#ffffff33}.bn .bar i{background:#ffc247}.bn button{color:#ffc247;font-weight:700;font-size:13px;display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="app"><div id="main"></div></div>
+<nav>
+<button class="nv" data-v="home" onclick="go('home')"><span>🏠</span>خانه</button>
+<button class="nv" data-v="list" onclick="go('list')"><span>🧾</span>تراکنش‌ها</button>
+<button class="fab" onclick="openTx()" aria-label="تراکنش جدید">+</button>
+<button class="nv" data-v="stats" onclick="go('stats')"><span>📊</span>گزارش</button>
+<button class="nv" data-v="more" onclick="go('more')"><span>⚙️</span>بیشتر</button>
+</nav>
+<div id="ov" onclick="if(event.target==this)cl()"><div id="sh"></div></div>
+<div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s);
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const EC=[['food','🍽️','خوراک','#f59e0b'],['trans','🚌','رفت‌وآمد','#3b82f6'],['shop','🛍️','خرید','#ec4899'],['bill','💡','قبوض','#8b5cf6'],['health','💊','سلامت','#ef4444'],['fun','🎬','تفریح','#14b8a6'],['edu','📚','آموزش','#6366f1'],['rent','🏠','مسکن','#84cc16'],['oth','📦','سایر','#64748b']];
+const IC=[['sal','💼','حقوق','#16a34a'],['biz','📈','کسب‌وکار','#0ea5e9'],['gift','🎁','هدیه','#f97316'],['ioth','💰','سایر','#64748b']];
+const catOf=t=>[...EC,...IC].find(c=>c[0]==t.cat)||EC[8];
+const DA=()=>[{id:1,name:'نقدی',icon:'💵'},{id:2,name:'کارت بانکی',icon:'💳'}];
+let S={tx:[],budget:0,acc:DA(),rec:[]},V='home',F='all',Q='',D={};
+const norm=r=>{S={tx:Array.isArray(r.tx)?r.tx:[],budget:+r.budget||0,acc:Array.isArray(r.acc)&&r.acc.length?r.acc:DA(),rec:Array.isArray(r.rec)?r.rec:[]};S.tx.forEach(t=>{if(!S.acc.find(a=>a.id==t.acc))t.acc=S.acc[0].id})};
+try{const r=JSON.parse(localStorage.getItem('hesab')||'null');if(r)norm(r)}catch(e){}
+const save=()=>{try{localStorage.setItem('hesab',JSON.stringify(S))}catch(e){}};
+const pf=new Intl.DateTimeFormat('fa-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+const jp=d=>{const p=pf.formatToParts(new Date(d+'T12:00:00')),g=t=>+p.find(x=>x.type==t).value;return[g('year'),g('month'),g('day')]};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let M=jp(today()).slice(0,2);
+const ym=j=>j[0]*12+j[1]-1;
+function j2g(y,m,d){const base=Date.UTC(y+621,2,20)+((m-1)*30.5+d-1)*864e5;for(let k=-8;k<=8;k++){const s=new Date(base+k*864e5).toISOString().slice(0,10),j=jp(s);if(j[0]==y&&j[1]==m&&j[2]==d)return s}return null}
+function applyRec(){const n=ym(jp(today()));let ch=0;S.rec.forEach(r=>{for(let q=r.last+1;q<=n;q++){const s=j2g(Math.floor(q/12),q%12+1,r.day);if(!s||s>today())break;S.tx.push({id:uid(),type:r.type,amt:r.amt,cat:r.cat,acc:r.acc,note:r.note||'تکراری ماهانه',date:s});r.last=q;ch++}});if(ch)save()}
+const fa=n=>Math.round(n).toLocaleString('fa-IR');
+const fy=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const money=n=>fa(n)+' تومان';
+const toEn=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬،\s]/g,'');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dfa=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long'}).format(new Date(d+'T12:00:00'));
+const sum=(a,ty)=>a.filter(t=>t.type==ty).reduce((s,t)=>s+t.amt,0);
+const monthTx=()=>S.tx.filter(t=>{const j=jp(t.date);return j[0]==M[0]&&j[1]==M[1]});
+const ICON=s=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7c70"/><stop offset="1" stop-color="#0e3b43"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#gi)"/><rect x="26" y="30" width="62" height="40" rx="8" fill="#f2b134" transform="rotate(-12 57 50)"/><rect x="22" y="44" width="76" height="52" rx="13" fill="#fff"/><path d="M22 58h76" stroke="#0e3b43" stroke-opacity=".12" stroke-width="3"/><rect x="68" y="60" width="34" height="22" rx="11" fill="#0e3b43"/><circle cx="80" cy="71" r="5" fill="#f2b134"/></svg>`;
+const mnav=()=>`<div class="mn"><button onclick="mv(1)">›</button><span>${MN[M[1]-1]} ${fy(M[0])}</span><button onclick="mv(-1)">‹</button></div>`;
+const top=(t,m)=>`<div class="top">${ICON(38)}<b>${t}</b>${m?mnav():''}</div>`;
+function mv(d){M[1]+=d;if(M[1]>12){M[1]=1;M[0]++}if(M[1]<1){M[1]=12;M[0]--}render()}
+function go(v){V=v;render();scrollTo(0,0)}
+function rowH(t){const c=catOf(t);return`<div class="row" onclick="openTx(${t.id})"><i style="background:${c[3]}26">${c[1]}</i><div><b>${c[2]}</b><small>${t.note?esc(t.note)+' · ':''}${dfa(t.date)} · ${esc((S.acc.find(a=>a.id==t.acc)||{}).name||'')}</small></div><span class="${t.type}">${t.type=='ex'?'−':'+'}${fa(t.amt)}</span></div>`}
+const empty=`<div class="empty"><i>🌱</i>هنوز تراکنشی ثبت نشده.<br>با دکمه + اولین مورد را اضافه کنید.</div>`;
+const byDate=a=>a.slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);
+let HB=0,AF=0;
+const bal=n=>HB?'••••••':fa(n);
+const eye=()=>`<button class="e" onclick="tgl()">${HB?'👁️ نمایش مانده':'🙈 پنهان کردن'}</button>`;
+function tgl(){const s=$('.cs').scrollLeft;HB=!HB;render();$('.cs').scrollLeft=s}
+function dotUp(el){const k=Math.round(Math.abs(el.scrollLeft)/(el.children[0].offsetWidth+12));[...el.nextElementSibling.children].forEach((d,i)=>d.classList.toggle('on',i==k))}
+const tile=(c,ic,l,f)=>`<button class="ti" onclick="${f}"><i style="background:${c}"><s>${ic}</s></i>${l}</button>`;
+function home(){const a=monthTx(),i=sum(a,'in'),e=sum(a,'ex'),b=S.budget,r=byDate(a).slice(0,5),all=sum(S.tx,'in')-sum(S.tx,'ex');
+const cards=[`<div class="ac"><div class="t">تراز ${MN[M[1]-1]}<span>تومان</span></div><h2>${bal(i-e)}</h2><div class="pl"><div><small>درآمد</small><b>${bal(i)}</b></div><div><small>هزینه</small><b>${bal(e)}</b></div></div><div class="f">${eye()}<small>موجودی کل: ${bal(all)}</small></div></div>`,...S.acc.map(x=>`<div class="ac"><div class="t">${x.icon} ${esc(x.name)}<span>تومان</span></div><h2>${bal(accBal(x))}</h2><div class="f"><button onclick="AF=${x.id};go('list')">صورت‌حساب</button>${eye()}</div></div>`)];
+let bn;if(b>0){const p=Math.min(100,e/b*100);bn=`<div class="bn"><b>بودجه ماه · ${fa(Math.round(p))}٪ مصرف شده</b><div class="bar"><i style="width:${p}%"></i></div><small>${e>b?money(e-b)+' بیشتر از سقف':money(b-e)+' باقی‌مانده'}</small><button onclick="sheetBudget()">ویرایش بودجه</button></div>`}else bn=`<div class="bn"><b>بودجه ماهانه</b><small>سقف خرج را مشخص کنید تا پیشرفت آن را ببینید.</small><button onclick="sheetBudget()">تعیین بودجه</button></div>`;
+return`<div class="hd"><button onclick="go('list')" aria-label="جستجو">🔍</button><b>حسابدار من</b>${ICON(36)}</div><div style="display:flex;justify-content:center;margin-bottom:10px">${mnav()}</div><div class="cs" onscroll="dotUp(this)">${cards.join('')}</div><div class="dots">${cards.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div><div class="card"><h3>خدمات پرکاربرد</h3><div class="tl">${tile('#e8457c','➖','هزینه جدید',"openTx(0,'ex')")}${tile('#2fb36d','➕','درآمد جدید',"openTx(0,'in')")}${tile('#f5a524','🔁','تکراری ماهانه','sheetRec(1)')}${tile('#3b82e0','🎯','بودجه','sheetBudget()')}${tile('#8b5cf6','🏦','حساب جدید','sheetAcc()')}${tile('#14b8a6','💾','پشتیبان','sheetBk()')}</div></div>${bn}<div class="card"><h3>آخرین تراکنش‌ها<button onclick="go('list')">همه</button></h3>${r.length?r.map(rowH).join(''):empty}</div>`}
+function homeOld(){const a=monthTx(),i=sum(a,'in'),e=sum(a,'ex'),all=sum(S.tx,'in')-sum(S.tx,'ex'),b=S.budget;
+let bc;if(b>0){const p=Math.min(100,e/b*100);bc=`<div class="card"><h3>بودجه ماه<button onclick="sheetBudget()">ویرایش</button></h3><div class="bar"><i style="width:${p}%;background:${p>90?'var(--ex)':'var(--pr)'}"></i></div><small>${money(e)} از ${money(b)} · ${e>b?'<span class="ex">'+money(e-b)+' بیشتر</span>':money(b-e)+' باقی‌مانده'}</small></div>`}
+else bc=`<div class="card"><h3>بودجه ماه<button onclick="sheetBudget()">تعیین بودجه</button></h3><small>سقف خرج ماهانه را مشخص کنید تا پیشرفت آن را ببینید.</small></div>`;
+const r=byDate(a).slice(0,5);
+return top('حسابدار من',1)+`<div class="hero"><small>تراز این ماه</small><h1>${fa(i-e)}<u>تومان</u></h1><div class="pl"><div><small>درآمد</small><b>${fa(i)}</b></div><div><small>هزینه</small><b>${fa(e)}</b></div></div><small style="display:block;margin-top:12px;position:relative;z-index:1">موجودی کل: ${money(all)}</small></div>${bc}${accCard()}<div class="card"><h3>آخرین تراکنش‌ها<button onclick="go('list')">همه</button></h3>${r.length?r.map(rowH).join(''):empty}</div>`}
+function rows(){const a=byDate(monthTx().filter(t=>(F=='all'||t.type==F)&&(!AF||t.acc==AF)&&(!Q||(t.note+catOf(t)[2]).includes(Q))));return a.length?a.map(rowH).join(''):empty}
+function list(){const ch=(k,l)=>`<button class="${F==k?'on':''}" onclick="F='${k}';render()">${l}</button>`;
+return top('تراکنش‌ها',1)+`<input placeholder="🔍 جستجو در دسته یا توضیحات" value="${esc(Q)}" oninput="Q=this.value;$('#lr').innerHTML=rows()"><div class="chips">${ch('all','همه')}${ch('ex','هزینه')}${ch('in','درآمد')}${AF?`<button class="on" onclick="AF=0;render()">✕ ${esc((S.acc.find(x=>x.id==AF)||{}).name||'حساب')}</button>`:''}</div><div class="card" id="lr">${rows()}</div>`}
+function stats(){const a=monthTx().filter(t=>t.type=='ex'),tot=sum(a,'ex'),g={};a.forEach(t=>g[t.cat]=(g[t.cat]||0)+t.amt);
+const L=Object.entries(g).sort((x,y)=>y[1]-x[1]);let off=25,ci='';
+L.forEach(([k,v])=>{const c=EC.find(x=>x[0]==k),p=v/tot*100;ci+=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${c[3]}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`;off-=p});
+const lg=L.map(([k,v])=>{const c=EC.find(x=>x[0]==k);return`<div class="row"><i style="background:${c[3]}26">${c[1]}</i><div><b>${c[2]}</b><small>${fy(Math.round(v/tot*100))}٪</small></div><span>${fa(v)}</span></div>`}).join('');
+let mm=[],y=M[0],m=M[1];for(let i=0;i<6;i++){mm.unshift([y,m]);m--;if(m<1){m=12;y--}}
+const d=mm.map(([y,m])=>{let i=0,e=0;S.tx.forEach(t=>{const j=jp(t.date);if(j[0]==y&&j[1]==m)t.type=='in'?i+=t.amt:e+=t.amt});return[m,i,e]});
+const mx=Math.max(1,...d.map(x=>Math.max(x[1],x[2])));
+const bars=d.map((x,i)=>{const X=i*50+10,h1=x[1]/mx*78,h2=x[2]/mx*78;return`<rect x="${X}" y="${88-h1}" width="14" height="${h1}" rx="4" fill="var(--in)"/><rect x="${X+17}" y="${88-h2}" width="14" height="${h2}" rx="4" fill="var(--ex)"/><text x="${X+15}" y="106" text-anchor="middle" font-size="9" fill="currentColor">${MN[x[0]-1]}</text>`}).join('');
+return top('گزارش',1)+`<div class="card"><h3>هزینه‌ها به تفکیک دسته</h3>${tot?`<svg viewBox="0 0 42 42" width="190" style="display:block;margin:6px auto"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--bd)" stroke-width="6"/>${ci}<text x="21" y="20.5" text-anchor="middle" font-size="3" fill="currentColor" opacity=".6">مجموع</text><text x="21" y="25" text-anchor="middle" font-size="4" font-weight="800" fill="currentColor">${fa(tot)}</text></svg>${lg}`:empty}</div><div class="card"><h3>شش ماه اخیر<small><span class="in">■</span> درآمد &nbsp;<span class="ex">■</span> هزینه</small></h3><div style="color:var(--mu)"><svg viewBox="0 0 300 112" width="100%">${bars}</svg></div></div>`}
+function more(){return top('بیشتر')+accMg()+recMg()+`<div class="ab">${ICON(120)}<h2>حسابدار من</h2><small>نسخه ۱٫۰ · دفتر حساب شخصی شما</small></div><div class="who"><small>طراح و برنامه‌نویس</small><b>محسن وجدانی</b><small>برای ارتباط و پیشنهاد:</small><br><a class="call" href="tel:09906167020">۰۹۹۰ ۶۱۶ ۷۰۲۰ 📞</a></div><div class="card"><h3>داده‌ها</h3><small>اطلاعات فقط روی همین دستگاه ذخیره می‌شود. برای انتقال یا نگهداری، پشتیبان بگیرید.</small><button class="pri" onclick="sheetBk()">پشتیبان‌گیری و بازیابی</button><button class="dng" onclick="sheetReset()">پاک کردن همه داده‌ها</button></div>`}
+function render(){document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v==V));$('#main').innerHTML=({home,list,stats,more})[V]()}
+function sh(h){$('#sh').innerHTML=h;$('#ov').classList.add('on')}
+function cl(){$('#ov').classList.remove('on')}
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function openTx(id,ty){const t=id?S.tx.find(x=>x.id==id):null;D=t?{...t,amt:fa(t.amt)}:{id:0,type:'ex',amt:'',cat:'food',acc:S.acc[0].id,note:'',date:today()};if(ty&&!t)D.type=ty;sheetTx()}
+function sheetTx(){const cs=D.type=='ex'?EC:IC;if(!cs.find(c=>c[0]==D.cat))D.cat=cs[0][0];
+sh(`<h3>${D.id?'ویرایش تراکنش':'تراکنش جدید'}</h3><div class="seg"><button class="${D.type=='ex'?'on ex':''}" onclick="rd();D.type='ex';sheetTx()">هزینه</button><button class="${D.type=='in'?'on in':''}" onclick="rd();D.type='in';sheetTx()">درآمد</button></div><input id="amt" class="big" inputmode="numeric" placeholder="مبلغ (تومان)" value="${esc(D.amt)}" oninput="fmt(this)"><div class="cats">${cs.map(c=>`<button class="cat ${D.cat==c[0]?'on':''}" onclick="rd();D.cat='${c[0]}';sheetTx()"><i>${c[1]}</i>${c[2]}</button>`).join('')}</div><div class="chips" style="flex-wrap:wrap">${S.acc.map(a=>`<button class="${D.acc==a.id?'on':''}" onclick="rd();D.acc=${a.id};sheetTx()">${a.icon} ${esc(a.name)}</button>`).join('')}</div><input id="dt" type="date" value="${D.date}"><input id="nt" placeholder="توضیحات (اختیاری)" value="${esc(D.note)}"><button class="pri" onclick="svTx()">ذخیره</button>${D.id?'<button class="dng" onclick="delTx()">حذف تراکنش</button>':''}`)}
+function rd(){D.amt=$('#amt').value;D.date=$('#dt').value;D.note=$('#nt').value}
+function fmt(el){const v=toEn(el.value).replace(/\D/g,'');el.value=v?fa(+v):''}
+function svTx(){rd();const a=+toEn(D.amt);if(!a||!D.date){toast('مبلغ و تاریخ را وارد کنید');return}
+const t={id:D.id||uid(),type:D.type,amt:a,cat:D.cat,acc:D.acc,note:D.note.trim(),date:D.date};
+if(D.id)S.tx=S.tx.map(x=>x.id==D.id?t:x);else S.tx.push(t);
+save();cl();const j=jp(t.date);M=[j[0],j[1]];render();toast('ذخیره شد')}
+function delTx(){S.tx=S.tx.filter(x=>x.id!=D.id);save();cl();render();toast('حذف شد')}
+function sheetBudget(){sh(`<h3>بودجه ماهانه</h3><small>سقف مجاز هزینه در هر ماه را وارد کنید.</small><input id="bg" class="big" inputmode="numeric" placeholder="مثلاً ۲۰٬۰۰۰٬۰۰۰" value="${S.budget?fa(S.budget):''}" oninput="fmt(this)"><button class="pri" onclick="S.budget=+toEn($('#bg').value)||0;save();cl();render();toast('بودجه ذخیره شد')">ذخیره بودجه</button>`)}
+function sheetReset(){sh(`<h3>پاک کردن همه داده‌ها؟</h3><small>همه تراکنش‌ها و بودجه حذف می‌شوند و بازگردانی ندارد.</small><button class="pri" style="background:var(--ex)" onclick="norm({});save();cl();go('home');toast('داده‌ها پاک شد')">بله، پاک کن</button><button class="dng" onclick="cl()">انصراف</button>`)}
+let uidc=0;const uid=()=>Date.now()*1000+(uidc=(uidc+1)%1000);
+const accBal=a=>S.tx.filter(t=>t.acc==a.id).reduce((s,t)=>s+(t.type=='in'?t.amt:-t.amt),0);
+const accCard=()=>`<div class="card"><h3>حساب‌ها<button onclick="go('more')">مدیریت</button></h3>${S.acc.map(a=>`<div class="row"><i style="background:var(--bg)">${a.icon}</i><div><b>${esc(a.name)}</b></div><span class="${accBal(a)<0?'ex':''}">${fa(accBal(a))}</span></div>`).join('')}</div>`;
+const accMg=()=>`<div class="card"><h3>حساب‌ها<button onclick="sheetAcc()">+ حساب جدید</button></h3>${S.acc.map(a=>`<div class="row"><i style="background:var(--bg)">${a.icon}</i><div><b>${esc(a.name)}</b><small>${money(accBal(a))}</small></div><button class="ex" onclick="delAcc(${a.id})">حذف</button></div>`).join('')}</div>`;
+const recMg=()=>`<div class="card"><h3>تراکنش‌های تکراری ماهانه<button onclick="sheetRec(1)">+ جدید</button></h3>${S.rec.length?S.rec.map(r=>{const c=catOf(r);return`<div class="row"><i style="background:${c[3]}26">${c[1]}</i><div><b>${c[2]} · ${fa(r.amt)}</b><small>هر ماه، روز ${fa(r.day)}${r.note?' · '+esc(r.note):''}</small></div><button class="ex" onclick="delRec(${r.id})">حذف</button></div>`}).join(''):'<small>مثل اجاره، قسط یا حقوق که هر ماه خودکار ثبت می‌شود.</small>'}</div>`;
+let AI='💳',AN='',R={};
+function sheetAcc(){sh(`<h3>حساب جدید</h3><input id="an" placeholder="نام حساب (مثلاً بانک ملی)" value="${esc(AN)}" oninput="AN=this.value"><div class="chips" style="flex-wrap:wrap">${['💵','💳','🏦','👛','💎','🏠'].map(i=>`<button class="${AI==i?'on':''}" onclick="AI='${i}';sheetAcc()">${i}</button>`).join('')}</div><button class="pri" onclick="svAcc()">افزودن حساب</button>`)}
+function svAcc(){const n=AN.trim();if(!n){toast('نام حساب را وارد کنید');return}S.acc.push({id:uid(),name:n,icon:AI});AN='';save();cl();render();toast('حساب اضافه شد')}
+function delAcc(id){if(S.acc.length<2)return toast('حداقل یک حساب لازم است');if(S.tx.some(t=>t.acc==id)||S.rec.some(r=>r.acc==id))return toast('این حساب تراکنش دارد و حذف نمی‌شود');S.acc=S.acc.filter(a=>a.id!=id);if(AF==id)AF=0;save();render()}
+const rrd=()=>{R.amt=$('#ra').value;R.day=$('#rd').value;R.note=$('#rn').value};
+function sheetRec(init){if(init)R={type:'ex',amt:'',cat:'rent',acc:S.acc[0].id,day:'1',note:''};const cs=R.type=='ex'?EC:IC;if(!cs.find(c=>c[0]==R.cat))R.cat=cs[0][0];
+sh(`<h3>تراکنش تکراری ماهانه</h3><div class="seg"><button class="${R.type=='ex'?'on ex':''}" onclick="rrd();R.type='ex';sheetRec()">هزینه</button><button class="${R.type=='in'?'on in':''}" onclick="rrd();R.type='in';sheetRec()">درآمد</button></div><input id="ra" class="big" inputmode="numeric" placeholder="مبلغ (تومان)" value="${esc(R.amt)}" oninput="fmt(this)"><div class="cats">${cs.map(c=>`<button class="cat ${R.cat==c[0]?'on':''}" onclick="rrd();R.cat='${c[0]}';sheetRec()"><i>${c[1]}</i>${c[2]}</button>`).join('')}</div><div class="chips" style="flex-wrap:wrap">${S.acc.map(a=>`<button class="${R.acc==a.id?'on':''}" onclick="rrd();R.acc=${a.id};sheetRec()">${a.icon} ${esc(a.name)}</button>`).join('')}</div><input id="rd" inputmode="numeric" placeholder="روز ماه (۱ تا ۲۸)" value="${esc(R.day)}"><input id="rn" placeholder="توضیحات (مثلاً اجاره خانه)" value="${esc(R.note)}"><button class="pri" onclick="svRec()">ذخیره</button>`)}
+function svRec(){rrd();const a=+toEn(R.amt),d=Math.round(+toEn(R.day));if(!a)return toast('مبلغ را وارد کنید');if(!(d>=1&&d<=28))return toast('روز ماه باید بین ۱ تا ۲۸ باشد');const now=jp(today());S.rec.push({id:uid(),type:R.type,amt:a,cat:R.cat,acc:R.acc,note:R.note.trim(),day:d,last:d<now[2]?ym(now):ym(now)-1});applyRec();save();cl();render();toast('ذخیره شد')}
+function delRec(id){S.rec=S.rec.filter(r=>r.id!=id);save();render();toast('حذف شد؛ تراکنش‌های ثبت‌شده باقی می‌مانند')}
+function sheetBk(){sh(`<h3>پشتیبان‌گیری و بازیابی</h3><small>متن زیر را کپی و جای امنی (مثلاً یادداشت گوشی) نگه دارید. برای بازیابی، متن پشتیبان را در همین کادر جایگزین و دکمه بازیابی را بزنید.</small><textarea id="bk" rows="7" style="width:100%;margin-top:10px;font-size:11px;direction:ltr;background:var(--bg);color:inherit;border:1px solid var(--bd);border-radius:14px;padding:10px">${esc(JSON.stringify(S))}</textarea><button class="pri" onclick="cpBk()">کپی متن پشتیبان</button><button class="pri" style="background:var(--gold);color:#10242b" onclick="rsBk()">بازیابی از متن</button>`)}
+function cpBk(){const e=$('#bk');e.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(ok)return toast('کپی شد');if(navigator.clipboard)navigator.clipboard.writeText(e.value).then(()=>toast('کپی شد'),()=>toast('متن را دستی کپی کنید'));else toast('متن را دستی کپی کنید')}
+function rsBk(){try{const r=JSON.parse($('#bk').value);if(!r||!Array.isArray(r.tx))throw 0;norm(r);save();applyRec();cl();render();toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}}
+applyRec();render();
+</script>
+</body>
+</html>
